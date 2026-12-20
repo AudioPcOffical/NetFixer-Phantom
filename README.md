@@ -1,154 +1,111 @@
-NetFixer Phantom
+# NetFixer Phantom
 
-Minimalist dark-themed Windows network repair utility built with C# / WinForms — Liquid Glass UI, live network telemetry, ping & packet-loss graph, quick DNS switching, proxy/cache/service/adapter fixes, TCP/IP & Winsock reset, and one-click log export.
+> **Liquid Glass • WinForms • Low RAM**  
+> Minimalist Windows network diagnostics and repair utility built with C# / WinForms.
 
-The application is intended for everyday Windows troubleshooting without navigating Control Panel, netsh, or system service management.
-
-<img width="1902" height="962" alt="image" src="https://github.com/user-attachments/assets/4500a582-d8db-482f-86f8-7040b7816b1d" />
+<img width="1902" height="962" alt="image" src="https://github.com/user-attachments/assets/96675db4-c9e6-4432-85df-52b37d61ebf9" />
 
 
-Place the screenshot in docs/screenshot-main.png (or use the provided image).
+## About
 
-Features
-Live Network Dashboard
-Local IP — click to copy
+**NetFixer Phantom** is a lightweight Windows utility for diagnosing and fixing common network issues. It provides a compact dark “Liquid Glass” interface with live network telemetry, ping/packet-loss testing, quick DNS switching, proxy/cache/service/adapter controls, TCP/IP & Winsock resets, and timestamped diagnostic logs.
 
-Gateway
+Current version: **v0.1 — iOS27 Liquid Glass**
 
-Ping — live latency in milliseconds
+## Features
 
-MAC Address — click to copy
+### Live Network Dashboard
+- **Local IP** (click to copy)
+- **Gateway**
+- **Ping** (live latency in ms)
+- **MAC Address** (click to copy)
+- **Ping Graph** (sparkline)
+- **Adapter** (e.g. Wi-Fi)
+- **Router / Internet / DNS** status
+- **ONLINE** indicator
 
-Ping Graph — sparkline visualization
+### Repair & Maintenance
+- **Auto-Repair All**
+- **Ping & Loss Test**
+- **Refresh**
+- **Reset Proxy**
+- **Flush Caches**
+- **Restart Services**
+- **Restart Adapter**
+- **No Wi-Fi Sleep**
+- **Reset TCP / Winsock**
+- **Reboot PC**
 
-Adapter — e.g., Wi-Fi
+### DNS Switching
+- **DNS 1.1.1.1 / 8.8.8.8** — Cloudflare / Google
+- **DNS Quad9** — 9.9.9.9
+- **DNS Auto (DHCP)** — restore automatic DNS
 
-Router / Internet / DNS status
+### Logging & UI
+- Timestamped console log: `[HH:MM:SS] [TAG] message`
+- **Save Log** / **Clear Log**
+- **Light Theme** toggle
+- Liquid Glass dark UI
+- Low RAM usage
 
-ONLINE status indicator
+## Dashboard Fields
 
-One-Click Repair & Maintenance
-Auto-Repair All — runs the full repair sequence
+| Field | Description |
+|---|---|
+| Local IP | Current local IPv4 address (click to copy) |
+| Gateway | Default gateway |
+| Ping | Current latency in milliseconds |
+| MAC | Adapter MAC address (click to copy) |
+| Ping Graph | Latency sparkline |
+| Adapter | Active adapter name (e.g. Wi-Fi) |
+| Router | Router availability/status |
+| Internet | Internet connectivity status |
+| DNS | Active DNS status |
 
-Ping & Loss Test — live ping and packet-loss measurement
+## Button Reference
 
-Refresh — refresh network state
+| Button | Action |
+|---|---|
+| Auto-Repair All | Runs the full repair sequence |
+| Ping & Loss Test | Measures ping and packet loss |
+| Refresh | Refreshes dashboard data |
+| DNS 1.1.1.1 / 8.8.8.8 | Sets Cloudflare / Google DNS |
+| DNS Quad9 | Sets Quad9 (9.9.9.9) DNS |
+| DNS Auto (DHCP) | Restores automatic DNS |
+| Reset Proxy | Resets Windows proxy settings |
+| Flush Caches | Flushes DNS and related caches |
+| Restart Services | Restarts network-related services |
+| Restart Adapter | Restarts the active network adapter |
+| No Wi-Fi Sleep | Prevents Wi-Fi power-saving disconnects |
+| Reset TCP / Winsock | Resets TCP/IP and Winsock stack |
+| Save Log | Exports the current log |
+| Clear Log | Clears the console |
+| Reboot PC | Restarts the computer |
 
-Reset Proxy
+## Tech Stack
 
-Flush Caches — DNS/ARP/etc.
+- C# / .NET 8
+- Windows Forms (WinForms)
+- Liquid Glass UI styling
+- Single-file self-contained publish (`win-x64`)
+- Native Windows networking tools (`netsh`, `ipconfig`, `sc`, etc.)
 
-Restart Services
+## Requirements
 
-Restart Adapter
+- Windows 10 / 11 x64
+- .NET 8 SDK (for building from source)
+- Administrator privileges (DNS changes, service/adapter restarts, cache flush, TCP/IP & Winsock resets, reboot)
 
-No Wi-Fi Sleep — prevents Wi-Fi adapter power-saving disconnects
+## Build & Run
 
-Reset TCP / Winsock
+Install the .NET 8 SDK, then run as Administrator in the project folder:
 
-Reboot PC
-
-Quick DNS Switching
-DNS 1.1.1.1 / 8.8.8.8 — Cloudflare / Google
-
-DNS Quad9 — 9.9.9.9
-
-DNS Auto (DHCP) — restore automatic DNS
-
-Logging & UI
-Built-in timestamped console ([HH:MM:SS] [TAG] message)
-
-Save Log / Clear Log
-
-Light Theme toggle
-
-Minimalist Liquid Glass dark UI
-
-Low RAM usage
-
-Tech Stack
-C# / .NET 8
-
-Windows Forms (WinForms)
-
-Liquid Glass UI styling
-
-Single-file self-contained publish (win-x64)
-
-Native Windows networking commands under the hood (
-netsh
-, 
-ipconfig
-, sc, etc.)
-
-Requirements
-Windows 10 / 11 x64
-
-.NET 8 SDK (for building from source)
-
-Administrator privileges — required for DNS changes, service/adapter restarts, TCP/IP & Winsock resets, cache flush, and reboot
-
-Build & Run
-Install the .NET 8 SDK, then run from the project folder as Administrator:
-
-powershell
+```powershell
 dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true
-Run the generated .exe as Administrator.
 
-Example output path:
+```
+### Output example
 
-text
+```text
 bin\Release\net8.0-windows\win-x64\publish\
-Usage
-Launch NetFixer Phantom as Administrator.
-
-Check the dashboard for Local IP, Gateway, Ping, MAC, Adapter, Router, Internet, and DNS.
-
-Click Auto-Repair All for the standard repair flow, or use individual buttons:
-
-Reset Proxy
-
-Flush Caches
-
-Restart Services
-
-Restart Adapter
-
-No Wi-Fi Sleep
-
-Reset TCP / Winsock
-
-Use Ping & Loss Test to check connection stability and watch the Ping Graph.
-
-Switch DNS with 1.1.1.1 / 8.8.8.8, Quad9, or Auto (DHCP).
-
-Use Save Log to export diagnostics, or Clear Log to reset the console.
-
-Use Reboot PC only when required (e.g., after stack reset).
-
-Button Reference
-Button	Purpose
-Auto-Repair All	Runs the main repair sequence
-Ping & Loss Test	Live ping and packet-loss test
-Refresh	Refresh dashboard data
-DNS 1.1.1.1 / 8.8.8.8	Set Cloudflare / Google DNS
-DNS Quad9	Set Quad9 (9.9.9.9) DNS
-DNS Auto (DHCP)	Restore automatic DNS
-Reset Proxy	Clear proxy configuration
-Flush Caches	Flush DNS and related caches
-Restart Services	Restart network-related services
-Restart Adapter	Restart the active network adapter
-No Wi-Fi Sleep	Disable Wi-Fi power-saving sleep
-Reset TCP / Winsock	Reset TCP/IP and Winsock stack
-Save Log	Export log file
-Clear Log	Clear the console
-Reboot PC	Restart Windows
-Safety Notes
-Network changes require Administrator rights.
-
-Reset TCP / Winsock and some adapter/service changes may require a reboot.
-
-No Wi-Fi Sleep modifies adapter power settings.
-
-Use carefully on managed or corporate machines.
-
+```
