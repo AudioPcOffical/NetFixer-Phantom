@@ -10,7 +10,7 @@
 
 **NetFixer Phantom** is a lightweight Windows utility for diagnosing and fixing common network issues. It provides a compact dark “Liquid Glass” interface with live network telemetry, ping/packet-loss testing, quick DNS switching, proxy/cache/service/adapter controls, TCP/IP & Winsock resets, and timestamped diagnostic logs.
 
-Current version: **v0.2 — iOS27 Liquid Glass**
+Current version: **v0.3 — iOS27 Liquid Glass**
 
 ## Features
 
