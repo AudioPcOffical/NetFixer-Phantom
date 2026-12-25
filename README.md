@@ -2,7 +2,7 @@
 
 <img width="1920" height="971" alt="image" src="https://github.com/user-attachments/assets/685c0a1f-4dc8-4dd8-b794-bd5e49b80b2c" />
 
-A Windows network diagnostic and repair utility featuring a **Pro Glass** UI, Dark/Light theme support, and full parity with v0.3 workflows.
+A Windows network diagnostic and repair utility featuring a **Pro Glass** UI, Dark/Light theme support, and full parity with v0.4 workflows.
 
 ### What's New
 - **Pro Glass UI & Themes:** Custom `ThemePalette` engine (`Dark` / `Light`), `InfoCard` tiles, `GlassButton` controls, and `GlassComboBox` selector with DWM title-bar and scrollbar theming.
